@@ -1,0 +1,305 @@
+[
+    {
+        "id":  "req-intelligence",
+        "title":  "Requirement intelligence baseline",
+        "summary":  "Translate free-text platform intent into structured infrastructure constraints before any design decisions.",
+        "body":  "Free-text requirements should be transformed into a typed intent model containing workload pattern, traffic envelope, latency goals, compliance scope, data profile, and deployment geography. Ambiguities must be surfaced explicitly instead of guessed silently.",
+        "uri":  "research://requirement-intelligence/baseline",
+        "tags":  [
+                     "requirements",
+                     "intent",
+                     "planning"
+                 ],
+        "keywords":  [
+                         "requirements",
+                         "constraints",
+                         "latency",
+                         "traffic",
+                         "compliance",
+                         "region",
+                         "ambiguity"
+                     ]
+    },
+    {
+        "id":  "aws-web-baseline",
+        "title":  "AWS internet-facing web workload baseline",
+        "summary":  "Use private application and data tiers behind a public ingress boundary.",
+        "body":  "Internet-facing application traffic should terminate at managed edge and load balancing layers. Stateful services remain private, application runtimes scale horizontally, and service-to-service traffic stays inside the VPC whenever possible.",
+        "uri":  "research://aws/web-baseline",
+        "tags":  [
+                     "aws",
+                     "network",
+                     "security",
+                     "web-api"
+                 ],
+        "keywords":  [
+                         "internet-facing",
+                         "alb",
+                         "cloudfront",
+                         "private subnet",
+                         "vpc",
+                         "api"
+                     ]
+    },
+    {
+        "id":  "burst-traffic",
+        "title":  "Burst traffic handling",
+        "summary":  "Burst-heavy workloads need fast elasticity and often benefit from caching.",
+        "body":  "For bursty request patterns, prioritize fast horizontal elasticity, protected edge delivery, and a cache layer for read hotspots or expensive repeated responses.",
+        "uri":  "research://scaling/burst-traffic",
+        "tags":  [
+                     "scaling",
+                     "compute",
+                     "cache"
+                 ],
+        "keywords":  [
+                         "burst",
+                         "spike",
+                         "autoscaling",
+                         "cache",
+                         "rps",
+                         "latency"
+                     ]
+    },
+    {
+        "id":  "relational-postgres",
+        "title":  "Relational PostgreSQL platform path",
+        "summary":  "Transactional workloads prefer managed PostgreSQL services with encryption, backups, and observability.",
+        "body":  "For transactional workloads with relational schemas, managed PostgreSQL should be preferred. Aurora becomes attractive for larger storage footprints, higher throughput, or multi-reader patterns.",
+        "uri":  "research://data/postgres-golden-path",
+        "tags":  [
+                     "database",
+                     "postgres",
+                     "transactional"
+                 ],
+        "keywords":  [
+                         "postgres",
+                         "relational",
+                         "transaction",
+                         "aurora",
+                         "rds",
+                         "acid"
+                     ]
+    },
+    {
+        "id":  "serverless-fit",
+        "title":  "Serverless workload fit",
+        "summary":  "Serverless compute is strongest for sporadic, event-driven workloads with low idle tolerance.",
+        "body":  "When workloads are event-driven and low-duty-cycle, serverless execution reduces idle cost and operational overhead. It is less attractive when workloads require long-lived processes, stable warm throughput, or dense network integration.",
+        "uri":  "research://compute/serverless-fit",
+        "tags":  [
+                     "compute",
+                     "serverless",
+                     "cost"
+                 ],
+        "keywords":  [
+                         "event-driven",
+                         "sporadic",
+                         "lambda",
+                         "webhook",
+                         "idle cost"
+                     ]
+    },
+    {
+        "id":  "container-fit",
+        "title":  "Container platform fit",
+        "summary":  "Managed containers balance portability, operational control, and steady web/API throughput.",
+        "body":  "Container platforms are a strong default for application teams that need predictable runtime behavior, packaging consistency, gradual releases, and access to private networking controls without owning node infrastructure.",
+        "uri":  "research://compute/container-fit",
+        "tags":  [
+                     "compute",
+                     "containers",
+                     "portability"
+                 ],
+        "keywords":  [
+                         "ecs",
+                         "eks",
+                         "fargate",
+                         "docker",
+                         "container",
+                         "service"
+                     ]
+    },
+    {
+        "id":  "pci-controls",
+        "title":  "PCI-DSS control baseline",
+        "summary":  "PCI-scoped workloads require encryption, logging, restricted access, and web protections.",
+        "body":  "PCI-scoped public workloads should enforce encryption at rest and in transit, constrained IAM permissions, audit logging, key management, and a web application firewall at the public ingress boundary.",
+        "uri":  "research://compliance/pci-dss",
+        "tags":  [
+                     "compliance",
+                     "pci",
+                     "security"
+                 ],
+        "keywords":  [
+                         "pci",
+                         "encryption",
+                         "waf",
+                         "cloudtrail",
+                         "kms",
+                         "audit"
+                     ]
+    },
+    {
+        "id":  "multi-region-dr",
+        "title":  "Multi-region resilience tradeoff",
+        "summary":  "Multi-region designs should be selected intentionally based on latency and recovery demands.",
+        "body":  "Active-passive multi-region is appropriate when geographic coverage and disaster recovery matter but cost and complexity still need to be constrained. Active-active should be reserved for stricter availability targets and globally distributed demand profiles.",
+        "uri":  "research://resilience/multi-region",
+        "tags":  [
+                     "resilience",
+                     "network",
+                     "routing"
+                 ],
+        "keywords":  [
+                         "multi-region",
+                         "active-passive",
+                         "active-active",
+                         "dr",
+                         "route53",
+                         "global"
+                     ]
+    },
+    {
+        "id":  "observability",
+        "title":  "Observability and incident response",
+        "summary":  "Operational recommendations should include metrics, logs, traces, and a clear telemetry baseline.",
+        "body":  "Platform-generated architectures should include observability primitives by default, including metrics, centralized logs, and distributed tracing where supported, so rollouts and incidents can be evaluated automatically later.",
+        "uri":  "research://observability/baseline",
+        "tags":  [
+                     "observability",
+                     "operations",
+                     "sre"
+                 ],
+        "keywords":  [
+                         "cloudwatch",
+                         "tracing",
+                         "logs",
+                         "metrics",
+                         "sre"
+                     ]
+    },
+    {
+        "id":  "cost-optimization",
+        "title":  "Cost optimization posture",
+        "summary":  "Costs should be estimated with explicit assumptions and optimization pathways.",
+        "body":  "Architecture recommendations should make cost assumptions explicit and point to future optimization levers such as savings plans, spot capacity, right-sizing, and storage tiering rather than presenting raw cost figures as absolute truth.",
+        "uri":  "research://finops/optimization",
+        "tags":  [
+                     "cost",
+                     "finops",
+                     "governance"
+                 ],
+        "keywords":  [
+                         "cost",
+                         "finops",
+                         "savings",
+                         "right-size",
+                         "estimate"
+                     ]
+    },
+    {
+        "id":  "agent-control-plane",
+        "title":  "Agentic control plane direction",
+        "summary":  "Multi-agent orchestration should sit on top of reliable typed services rather than replace them.",
+        "body":  "Requirement agents, architecture agents, deployment agents, and observability agents are useful orchestration patterns, but their actions must be grounded in typed state, policy checks, and deterministic workflows.",
+        "uri":  "research://agents/control-plane",
+        "tags":  [
+                     "agents",
+                     "orchestration",
+                     "workflow"
+                 ],
+        "keywords":  [
+                         "agents",
+                         "langgraph",
+                         "orchestrator",
+                         "workflow",
+                         "typed state"
+                     ]
+    },
+    {
+        "id":  "aws-wa-operational-excellence",
+        "title":  "AWS Well-Architected Operational Excellence",
+        "summary":  "Operational excellence emphasizes building and running workloads correctly while improving procedures over time.",
+        "body":  "Use repeatable operations, change management, observability, and evolving runbooks so the platform can later automate deployment and remediation safely.",
+        "uri":  "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
+        "tags":  [
+                     "aws",
+                     "well-architected",
+                     "operations",
+                     "governance"
+                 ],
+        "keywords":  [
+                         "operational",
+                         "excellence",
+                         "change",
+                         "runbook",
+                         "observability",
+                         "governance"
+                     ]
+    },
+    {
+        "id":  "aws-wa-security",
+        "title":  "AWS Well-Architected Security",
+        "summary":  "The security pillar focuses on protecting data, systems, and assets while using cloud technologies effectively.",
+        "body":  "Recommendations should preserve least privilege, defense in depth, traceability, data protection, and automatic security controls at the platform boundary.",
+        "uri":  "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
+        "tags":  [
+                     "aws",
+                     "well-architected",
+                     "security",
+                     "zero-trust"
+                 ],
+        "keywords":  [
+                         "security",
+                         "least",
+                         "privilege",
+                         "traceability",
+                         "protection",
+                         "iam",
+                         "kms"
+                     ]
+    },
+    {
+        "id":  "aws-wa-reliability",
+        "title":  "AWS Well-Architected Reliability",
+        "summary":  "The reliability pillar focuses on consistent workload function and lifecycle-aware resilience.",
+        "body":  "Region selection, failure isolation, recovery planning, and tested operational procedures should drive the platform network and disaster recovery recommendations.",
+        "uri":  "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
+        "tags":  [
+                     "aws",
+                     "well-architected",
+                     "reliability",
+                     "resilience"
+                 ],
+        "keywords":  [
+                         "reliability",
+                         "recovery",
+                         "resilience",
+                         "failure",
+                         "region",
+                         "availability"
+                     ]
+    },
+    {
+        "id":  "aws-wa-cost-optimization",
+        "title":  "AWS Well-Architected Cost Optimization",
+        "summary":  "The cost optimization pillar focuses on delivering business value at the lowest sustainable price point.",
+        "body":  "The advisory layer should expose cost assumptions, highlight efficiency tradeoffs, and preserve clear pathways for right-sizing, savings plans, and workload scheduling.",
+        "uri":  "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
+        "tags":  [
+                     "aws",
+                     "well-architected",
+                     "cost",
+                     "finops"
+                 ],
+        "keywords":  [
+                         "cost",
+                         "optimization",
+                         "efficiency",
+                         "savings",
+                         "right-sizing",
+                         "finops"
+                     ]
+    }
+]

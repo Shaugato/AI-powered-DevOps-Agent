@@ -1,0 +1,206 @@
+{
+  "baseline": [
+    {
+      "framework": "AWS Baseline",
+      "control": "network-segmentation",
+      "inference": "Keep compute and stateful services private behind controlled ingress.",
+      "severity": "medium",
+      "title": "Private network enforcement required",
+      "detail": "Application compute and databases should remain in private subnets with internet ingress limited to the load balancer.",
+      "recommendation": "Use private subnets, VPC endpoints, and managed ingress boundaries.",
+      "sourceUri": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+    },
+    {
+      "framework": "AWS Baseline",
+      "control": "encryption-at-rest",
+      "inference": "Use KMS-backed encryption for stateful resources and logs.",
+      "severity": "medium",
+      "title": "KMS encryption baseline",
+      "detail": "All stateful services in the recommended topology assume customer-managed KMS encryption.",
+      "recommendation": "Provision CMKs for RDS, S3, CloudWatch Logs, and secret material.",
+      "sourceUri": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+    },
+    {
+      "framework": "AWS Baseline",
+      "control": "audit-logging",
+      "inference": "CloudTrail and CloudWatch should record infrastructure and application activity.",
+      "severity": "low",
+      "title": "Audit telemetry baseline",
+      "detail": "Operational and security analysis depend on centralized logging and change visibility.",
+      "recommendation": "Enable CloudTrail, CloudWatch alarms, and log retention policies.",
+      "sourceUri": "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html"
+    },
+    {
+      "framework": "AWS Baseline",
+      "control": "least-privilege",
+      "inference": "Machine and human identities should use narrowly scoped permissions with short-lived credentials.",
+      "severity": "medium",
+      "title": "Least-privilege identity boundary",
+      "detail": "Static credentials and wildcard permissions increase blast radius and reduce auditability.",
+      "recommendation": "Use IAM roles, session-based credentials, and scoped policies for workloads and operators.",
+      "sourceUri": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+    }
+  ],
+  "PCI-DSS": [
+    {
+      "framework": "PCI-DSS",
+      "control": "3.5",
+      "inference": "Protect cryptographic keys with rotation and least privilege.",
+      "severity": "high",
+      "title": "PCI encryption scope",
+      "detail": "Cardholder-related services require encryption at rest and in transit, plus key rotation.",
+      "recommendation": "Use KMS-backed encryption, ACM-managed TLS, and strict key access boundaries.",
+      "sourceUri": "https://www.pcisecuritystandards.org/document_library"
+    },
+    {
+      "framework": "PCI-DSS",
+      "control": "6.4",
+      "inference": "Use staged releases and change-control-aware rollouts.",
+      "severity": "medium",
+      "title": "Controlled release posture",
+      "detail": "Production changes should move through controlled rollout stages with validation telemetry.",
+      "recommendation": "Adopt canary or blue-green release patterns with rollback signals.",
+      "sourceUri": "https://www.pcisecuritystandards.org/document_library"
+    },
+    {
+      "framework": "PCI-DSS",
+      "control": "10",
+      "inference": "Maintain immutable audit trails for infrastructure and access events.",
+      "severity": "high",
+      "title": "Immutable audit coverage",
+      "detail": "PCI workloads require durable audit evidence for access and configuration changes.",
+      "recommendation": "Enable CloudTrail, protect log sinks, and restrict log tampering.",
+      "sourceUri": "https://www.pcisecuritystandards.org/document_library"
+    },
+    {
+      "framework": "PCI-DSS",
+      "control": "11.4",
+      "inference": "Protect the public edge with application-layer attack controls.",
+      "severity": "high",
+      "title": "Web application firewall required",
+      "detail": "PCI-scoped public workloads need managed protections against common web exploits.",
+      "recommendation": "Attach AWS WAF with SQLi, XSS, and rate-limiting rules.",
+      "sourceUri": "https://www.pcisecuritystandards.org/document_library"
+    }
+  ],
+  "HIPAA": [
+    {
+      "framework": "HIPAA",
+      "control": "164.312(a)",
+      "inference": "Restrict system access to authorized users and services.",
+      "severity": "high",
+      "title": "HIPAA access control boundary",
+      "detail": "Protected health information workloads require strict identity boundaries and session-based access.",
+      "recommendation": "Use federated identity, IAM roles, and auditable access paths for both operators and workloads.",
+      "sourceUri": "https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html"
+    },
+    {
+      "framework": "HIPAA",
+      "control": "164.312(b)",
+      "inference": "Maintain audit controls for system activity affecting regulated data.",
+      "severity": "high",
+      "title": "HIPAA audit controls",
+      "detail": "HIPAA programs require centralized logging for access, infrastructure changes, and security monitoring.",
+      "recommendation": "Retain CloudTrail, CloudWatch Logs, and protected log retention for PHI systems.",
+      "sourceUri": "https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html"
+    },
+    {
+      "framework": "HIPAA",
+      "control": "164.312(e)",
+      "inference": "Protect regulated data in transit with authenticated encrypted channels.",
+      "severity": "high",
+      "title": "HIPAA transmission security",
+      "detail": "Traffic carrying PHI must use encryption in transit and tightly controlled network boundaries.",
+      "recommendation": "Use TLS, private networking, and managed ingress boundaries for PHI transport.",
+      "sourceUri": "https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html"
+    }
+  ],
+  "GDPR": [
+    {
+      "framework": "GDPR",
+      "control": "Article 5",
+      "inference": "Keep personal-data processing limited, traceable, and proportionate to the business purpose.",
+      "severity": "medium",
+      "title": "GDPR processing minimization",
+      "detail": "Platform defaults should avoid unnecessary data collection and expose retention assumptions explicitly.",
+      "recommendation": "Document data purpose, retention, and regional placement before promoting workloads with personal data.",
+      "sourceUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    },
+    {
+      "framework": "GDPR",
+      "control": "Article 32",
+      "inference": "Use risk-appropriate security controls including encryption, resilience, and recovery.",
+      "severity": "high",
+      "title": "GDPR security of processing",
+      "detail": "Personal-data workloads need technical safeguards that match the impact of compromise or loss.",
+      "recommendation": "Use encryption, controlled access, resilience testing, and documented recovery paths.",
+      "sourceUri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    }
+  ],
+  "SOC2": [
+    {
+      "framework": "SOC2",
+      "control": "CC6",
+      "inference": "Restrict logical access to systems and data using least privilege and strong authentication.",
+      "severity": "medium",
+      "title": "SOC 2 logical access",
+      "detail": "SOC 2-aligned environments expect auditable access, role boundaries, and session security.",
+      "recommendation": "Use SSO, role-based access controls, and workload identities instead of static shared credentials.",
+      "sourceUri": "research://soc2/common-criteria"
+    },
+    {
+      "framework": "SOC2",
+      "control": "CC7",
+      "inference": "Monitor systems continuously and investigate deviations from normal behavior.",
+      "severity": "medium",
+      "title": "SOC 2 monitoring coverage",
+      "detail": "SOC 2 programs depend on durable telemetry and incident response evidence.",
+      "recommendation": "Keep dashboards, alerts, incident records, and remediation history tied to each environment.",
+      "sourceUri": "research://soc2/common-criteria"
+    }
+  ],
+  "NIST-CSF": [
+    {
+      "framework": "NIST-CSF",
+      "control": "Protect",
+      "inference": "Use identity, encryption, network, and platform protections aligned to workload risk.",
+      "severity": "medium",
+      "title": "NIST protect function",
+      "detail": "The platform should default to protected identities, encrypted state, and network segmentation.",
+      "recommendation": "Retain IAM, KMS, WAF, and private network controls as part of the baseline blueprint.",
+      "sourceUri": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "framework": "NIST-CSF",
+      "control": "Detect/Respond",
+      "inference": "Detect incidents rapidly and attach standardized response workflows.",
+      "severity": "medium",
+      "title": "NIST detect and respond",
+      "detail": "Operators should receive telemetry-backed incident context and bounded remediation playbooks.",
+      "recommendation": "Use traceable alerts, response runbooks, and controlled automation loops.",
+      "sourceUri": "https://www.nist.gov/cyberframework"
+    }
+  ],
+  "CIS-AWS": [
+    {
+      "framework": "CIS-AWS",
+      "control": "1.x",
+      "inference": "Protect root, privileged identities, and credential surfaces with strong guardrails.",
+      "severity": "high",
+      "title": "CIS identity guardrails",
+      "detail": "AWS landing zones should minimize root usage and apply strong IAM and credential controls.",
+      "recommendation": "Use MFA, avoid long-lived root access, and scope privileged sessions carefully.",
+      "sourceUri": "https://www.cisecurity.org/benchmark/amazon_web_services"
+    },
+    {
+      "framework": "CIS-AWS",
+      "control": "3.x",
+      "inference": "Enable centralized logging and account-level monitoring defaults.",
+      "severity": "medium",
+      "title": "CIS logging baseline",
+      "detail": "AWS environments should retain account-level visibility through CloudTrail and monitoring services.",
+      "recommendation": "Enable organization-level audit logging, alerting, and baseline configuration monitoring.",
+      "sourceUri": "https://www.cisecurity.org/benchmark/amazon_web_services"
+    }
+  ]
+}

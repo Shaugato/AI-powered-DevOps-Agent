@@ -1,0 +1,137 @@
+[
+  {
+    "id": "wa-security-controlled-ingress",
+    "framework": "AWS Well-Architected",
+    "pillar": "Security",
+    "title": "Controlled ingress boundary",
+    "severity": "high",
+    "uri": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
+    "expectation": "Public workloads should terminate at managed edge and load-balancing layers while compute and data remain private."
+  },
+  {
+    "id": "wa-security-encryption",
+    "framework": "AWS Well-Architected",
+    "pillar": "Security",
+    "title": "Encryption and key management",
+    "severity": "high",
+    "uri": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html",
+    "expectation": "Stateful services and logs should be protected with managed encryption and controlled key access."
+  },
+  {
+    "id": "wa-operational-observability",
+    "framework": "AWS Well-Architected",
+    "pillar": "Operational Excellence",
+    "title": "Operational telemetry baseline",
+    "severity": "medium",
+    "uri": "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html",
+    "expectation": "The platform should include metrics, logs, and trace-capable observability by default."
+  },
+  {
+    "id": "wa-reliability-resilience-fit",
+    "framework": "AWS Well-Architected",
+    "pillar": "Reliability",
+    "title": "Resilience profile aligned to deployment geography",
+    "severity": "medium",
+    "uri": "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
+    "expectation": "Multi-region requirements should map to an appropriate disaster recovery posture instead of a single-region default."
+  },
+  {
+    "id": "wa-cost-explicit-assumptions",
+    "framework": "AWS Well-Architected",
+    "pillar": "Cost Optimization",
+    "title": "Explicit cost assumptions",
+    "severity": "low",
+    "uri": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
+    "expectation": "Advisory cost output should state assumptions and show line items instead of a single opaque number."
+  },
+  {
+    "id": "wa-performance-cache-fit",
+    "framework": "AWS Well-Architected",
+    "pillar": "Performance Efficiency",
+    "title": "Latency and cache posture",
+    "severity": "medium",
+    "uri": "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html",
+    "expectation": "Low-latency or burst-heavy web workloads should include cache acceleration when the blueprint indicates it is beneficial."
+  },
+  {
+    "id": "platform-runtime-fit",
+    "framework": "Platform Standard",
+    "pillar": "Workload Fit",
+    "title": "Runtime matches packaging and execution model",
+    "severity": "medium",
+    "uri": "research://platform/runtime-fit",
+    "expectation": "Container-packaged repos should steer toward managed containers, while event-driven low-duty-cycle workloads may prefer serverless."
+  },
+  {
+    "id": "platform-identity-boundary",
+    "framework": "Platform Standard",
+    "pillar": "Identity",
+    "title": "Authenticated workloads retain managed identity boundaries",
+    "severity": "high",
+    "uri": "research://platform/identity-boundary",
+    "expectation": "Authenticated workloads should use IAM, SSO, and short-lived credentials instead of implicit or static access paths."
+  },
+  {
+    "id": "platform-control-loop-safety",
+    "framework": "Platform Standard",
+    "pillar": "Autonomy",
+    "title": "Event-driven remediation remains bounded and auditable",
+    "severity": "high",
+    "uri": "research://platform/control-loops",
+    "expectation": "Autonomous remediation should use bounded actions, audit records, and human escalation thresholds."
+  },
+  {
+    "id": "framework-coverage",
+    "framework": "Platform Standard",
+    "pillar": "Compliance",
+    "title": "Declared compliance frameworks are mapped to concrete controls",
+    "severity": "high",
+    "uri": "research://platform/framework-coverage",
+    "expectation": "If the user names a framework, the advisory output should include explicit inferences for that framework."
+  },
+  {
+    "id": "pci-edge-protection",
+    "framework": "PCI-DSS",
+    "pillar": "Compensating Controls",
+    "title": "Public PCI surfaces protected at the edge",
+    "severity": "high",
+    "uri": "https://www.pcisecuritystandards.org/document_library",
+    "expectation": "PCI-scoped public workloads should include WAF and durable audit coverage."
+  },
+  {
+    "id": "hipaa-access-audit",
+    "framework": "HIPAA",
+    "pillar": "Security Rule",
+    "title": "HIPAA access and audit controls retained",
+    "severity": "high",
+    "uri": "https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html",
+    "expectation": "HIPAA workloads should show explicit identity, access logging, and transmission safeguards."
+  },
+  {
+    "id": "gdpr-processing-security",
+    "framework": "GDPR",
+    "pillar": "Security of Processing",
+    "title": "GDPR workloads document secure processing assumptions",
+    "severity": "medium",
+    "uri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "expectation": "GDPR workloads should expose data placement, encryption, and secure-processing controls."
+  },
+  {
+    "id": "nist-detect-respond",
+    "framework": "NIST-CSF",
+    "pillar": "Detect/Respond",
+    "title": "Detection and response controls are represented",
+    "severity": "medium",
+    "uri": "https://www.nist.gov/cyberframework",
+    "expectation": "Security programs should include detection, response, and recovery-aligned telemetry and runbooks."
+  },
+  {
+    "id": "cis-logging-identity",
+    "framework": "CIS-AWS",
+    "pillar": "Foundations",
+    "title": "AWS account guardrails and logging are present",
+    "severity": "medium",
+    "uri": "https://www.cisecurity.org/benchmark/amazon_web_services",
+    "expectation": "AWS landing zones should show identity guardrails and centralized logging."
+  }
+]

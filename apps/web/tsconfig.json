@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@autocloud/shared": ["../../packages/shared/src"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

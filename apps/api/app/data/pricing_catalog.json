@@ -1,0 +1,73 @@
+{
+  "route53_cloudfront": {
+    "base_monthly": 42.0,
+    "description": "Global DNS and edge delivery baseline"
+  },
+  "application_load_balancer": {
+    "base_monthly": 28.0,
+    "description": "One production ALB"
+  },
+  "global_accelerator": {
+    "base_monthly": 180.0,
+    "description": "Cross-region delivery and failover"
+  },
+  "aws_ecs_fargate": {
+    "base_monthly": 160.0,
+    "high_throughput_multiplier": 1.85,
+    "description": "Managed container runtime"
+  },
+  "aws_lambda": {
+    "base_monthly": 20.0,
+    "high_throughput_multiplier": 1.5,
+    "description": "Serverless runtime for low-duty-cycle API and event execution"
+  },
+  "aws_ec2": {
+    "base_monthly": 210.0,
+    "high_throughput_multiplier": 1.6,
+    "description": "VM-based compute"
+  },
+  "aws_eks": {
+    "base_monthly": 260.0,
+    "high_throughput_multiplier": 1.7,
+    "description": "Managed Kubernetes control plane plus worker baseline"
+  },
+  "aws_rds_postgresql": {
+    "base_monthly": 220.0,
+    "large_storage_multiplier": 1.6,
+    "description": "Multi-AZ managed PostgreSQL"
+  },
+  "aws_aurora_postgresql": {
+    "base_monthly": 460.0,
+    "large_storage_multiplier": 1.35,
+    "description": "Aurora PostgreSQL cluster baseline"
+  },
+  "aws_dynamodb": {
+    "base_monthly": 190.0,
+    "large_storage_multiplier": 1.4,
+    "description": "Managed key-value database"
+  },
+  "aws_elasticache_redis": {
+    "base_monthly": 95.0,
+    "description": "Redis cache baseline"
+  },
+  "aws_waf": {
+    "base_monthly": 35.0,
+    "description": "Managed web application firewall"
+  },
+  "observability_stack": {
+    "base_monthly": 48.0,
+    "description": "CloudWatch logs, metrics, tracing baseline"
+  },
+  "aws_s3_static_site": {
+    "base_monthly": 8.0,
+    "description": "S3-hosted static frontend baseline"
+  },
+  "aws_api_gateway": {
+    "base_monthly": 18.0,
+    "description": "HTTP API gateway baseline for lightweight serverless APIs"
+  },
+  "none": {
+    "base_monthly": 0.0,
+    "description": "No managed application datastore"
+  }
+}
